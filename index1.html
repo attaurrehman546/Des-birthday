@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Dess!</title>
+
+<style>
+:root {
+  --pink: #e9b9cf;
+  --pink-dark: #b96f91;
+  --lavender: #c9b9e8;
+  --ink: #514653;
+  --muted: #887b8b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 25px 16px;
+  overflow: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(
+    125deg,
+    #fff8fc,
+    #f5efff,
+    #fff0f7,
+    #f2edff
+  );
+  background-size: 300% 300%;
+  animation: backgroundDrift 18s ease-in-out infinite;
+}
+
+/* FLOWING WATER BACKGROUND */
+
+.water {
+  position: fixed;
+  z-index: 0;
+  width: 110vmax;
+  height: 110vmax;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  border-radius: 43% 57% 63% 37% / 45% 42% 58% 55%;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 35%,
+      rgba(255,255,255,.95),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 68% 58%,
+      rgba(229,190,224,.65),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 48% 72%,
+      rgba(190,177,239,.65),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255,219,235,.5),
+      rgba(207,194,246,.55)
+    );
+
+  filter: blur(4px);
+  opacity: .8;
+  transform: translate(-50%, -50%);
+  animation: waterDrift 20s ease-in-out infinite alternate;
+}
+
+.water::before,
+.water::after {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border: 2px solid rgba(255,255,255,.45);
+  border-radius: 58% 42% 40% 60% / 48% 58% 42% 52%;
+  box-shadow:
+    0 0 55px rgba(255,255,255,.35),
+    inset 0 0 55px rgba(255,255,255,.25);
+  animation: ripple 16s ease-in-out infinite alternate;
+}
+
+.water::after {
+  inset: 20%;
+  border-color: rgba(255,255,255,.3);
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
+}
+
+/* GLASS BIRTHDAY CARD */
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 590px);
+  padding: clamp(30px, 7vw, 58px);
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.62),
+    rgba(255,245,251,.34) 48%,
+    rgba(239,230,255,.42)
+  );
+
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 30px;
+
+  box-shadow:
+    0 28px 80px rgba(139,103,151,.16),
+    inset 0 1px 0 rgba(255,255,255,.9);
+
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+
+  animation: appear 1s ease both;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.35),
+    transparent
+  );
+  transform: skewX(-15deg);
+  animation: glassShine 9s ease-in-out infinite;
+}
+
+/* FLOWER DECORATION */
+
+.flower {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+
+  color: #a76d99;
+  background: linear-gradient(
+    145deg,
+    #f8e1eb,
+    #eee5fb
+  );
+
+  font-size: 30px;
+  box-shadow: 0 5px 25px rgba(186,145,185,.15);
+}
+
+/* TEXT */
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: #66536b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 9vw, 64px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.08;
+}
+
+h1 span {
+  display: block;
+  color: #c17f9f;
+  font-style: italic;
+}
+
+.rule {
+  width: 58px;
+  height: 2px;
+  margin: 27px auto;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    var(--pink),
+    var(--lavender)
+  );
+}
+
+.note {
+  max-width: 410px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.age {
+  margin-top: 26px;
+  color: #b27b9b;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.footer {
+  margin-top: 34px;
+  color: #b2a5b4;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ANIMATIONS */
+
+@keyframes backgroundDrift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes waterDrift {
+  0% {
+    transform: translate(-54%, -48%) rotate(-12deg) scale(1);
+  }
+  100% {
+    transform: translate(-46%, -53%) rotate(14deg) scale(1.12);
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: rotate(-8deg) scale(.96);
+  }
+  to {
+    transform: rotate(12deg) scale(1.06);
+  }
+}
+
+@keyframes glassShine {
+  0%, 15% {
+    left: -100%;
+  }
+  40%, 100% {
+    left: 150%;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .card {
+    border-radius: 24px;
+  }
+
+  .note {
+    font-size: 15px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="water" aria-hidden="true"></div>
+
+<main class="card">
+
+  <div class="flower" aria-hidden="true">✿</div>
+
+  <p class="eyebrow">
+    A little birthday note
+  </p>
+
+  <h1>
+    Happy Birthday,
+    <span>Dess!</span>
+  </h1>
+
+  <hr class="rule">
+
+  <p class="note">
+    Hope you have an amazing 19th birthday!
+    Wishing you a day full of laughter, good memories,
+    and all your favourite things. Here's to a new year
+    filled with exciting opportunities, great experiences,
+    and plenty of reasons to smile. Have the best day!
+  </p>
+
+  <p class="age">
+    Cheers to 19 ♡
+  </p>
+
+  <p class="footer">
+    Made with good wishes
+  </p>
+
+</main>
+
+</body>
+</html>
